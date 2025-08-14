@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Money EARN</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef2f3;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: 0 auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .tab-container, .video-container {
+      display: none;
+    }
+
+    .tab-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .tab {
+      width: 400px;
+      border-radius: 100px;
+      background-color: #4CAF50;
+      color: white;
+      padding: 15px;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: background-color 0.3s ease;
+    }
+
+    .tab:hover {
+      background-color: #45a049;
+    }
+
+    .video-container {
+      width: 400px;
+      margin: 0 auto 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    iframe {
+      width: 100%;
+      height: 225px;
+      border: none;
+    }
+
+    .active {
+      display: block;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container" id="loginPage">
+    <h2>Admin Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Sign In</button>
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <div id="mainContent">
+    <h1>Kasozi Henry Farmers Site Uganda 🎥</h1>
+
+    <div class="tab-container">
+      <div class="tab" onclick="showVideo(0)">Layering of Plants</div>
+      <div class="tab" onclick="showVideo(1)">Agriculture History</div>
+      <div class="tab" onclick="showVideo(2)">Tomato Growing</div>
+      <div class="tab" onclick="showVideo(3)">Cow Milk Production</div>
+      <div class="tab" onclick="showVideo(4)">Rabbit Hutch</div>
+      <div class="tab" onclick="showVideo(5)">Aquaponic Farming</div>
+    </div>
+
+    <div class="video-container active" id="video0">
+      <iframe src="https://www.youtube.com/embed/P--MzE4zF1s" allowfullscreen></iframe>
+    </div>
+    <div class="video-container" id="video1">
+      <iframe src="https://www.youtube.com/embed/tI1htPSnLfg" allowfullscreen></iframe>
+    </div>
+    <div class="video-container" id="video2">
+      <iframe src="https://www.youtube.com/embed/90qDExw1wAM" allowfullscreen></iframe>
+    </div>
+    <div class="video-container" id="video3">
+      <iframe src="https://www.youtube.com/embed/forweSCGZIE" allowfullscreen></iframe>
+    </div>
+    <div class="video-container" id="video4">
+      <iframe src="https://www.youtube.com/embed/c6pc13YF8hA" allowfullscreen></iframe>
+    </div>
+    <div class="video-container" id="video5">
+      <iframe src="https://www.youtube.com/embed/0APhV2ZV8iE" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    const adminUsername = "yourUsername"; // Replace with your actual username
+    const adminPassword = "yourPassword"; // Replace with your actual password
+
+    document.getElementById("mainContent").style.display = "none";
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (username === adminUsername && password === adminPassword) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+      } else {
+        errorMsg.textContent = "Invalid credentials. Access denied.";
+      }
+    }
+
+    function showVideo(index) {
+      const containers = document.querySelectorAll('.video-container');
+      containers.forEach((container, i) => {
+        container.classList.remove('active');
+        if (i === index) {
+          container.classList.add('active');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
